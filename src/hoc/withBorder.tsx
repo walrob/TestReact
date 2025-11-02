@@ -1,10 +1,9 @@
-import type { ComponentType, FC } from "react";
+import type { ComponentType, FC, JSXElementConstructor } from "react";
 
-// Tipamos el HOC: P debe extender JSX.IntrinsicAttributes
-export default function withBorder<P extends JSX.IntrinsicAttributes>(
-  WrappedComponent: ComponentType<P>
-): FC<P> {
-  const WithBorder: FC<P> = (props) => {
+export default function withBorder<P extends { [key: string]: any }>(
+  WrappedComponent: ComponentType<P> | JSXElementConstructor<P>
+): ComponentType<P> {
+  const WithBorder: FC<P> = (props: P) => {
     return (
       <div className="rounded-lg p-1 border border-slate-200 shadow-sm hover:shadow-md transition">
         <WrappedComponent {...props} />
@@ -12,9 +11,10 @@ export default function withBorder<P extends JSX.IntrinsicAttributes>(
     );
   };
 
-  // Mejora de debugging en React DevTools
   const wrappedName =
-    WrappedComponent.displayName || WrappedComponent.name || "Component";
+    (WrappedComponent as any).displayName ||
+    (WrappedComponent as any).name ||
+    "Component";
   WithBorder.displayName = `withBorder(${wrappedName})`;
 
   return WithBorder;

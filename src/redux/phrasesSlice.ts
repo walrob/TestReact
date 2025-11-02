@@ -9,7 +9,7 @@ export interface Phrase {
 }
 
 // Estado del slice
-interface PhrasesState {
+export interface PhrasesState {
   items: Phrase[];
 }
 

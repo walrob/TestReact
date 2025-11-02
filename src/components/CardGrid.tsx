@@ -46,8 +46,6 @@ const CardGrid: FC<CardGridProps> = ({ phrases, onDelete }) => {
             ? `¿Estás seguro de que deseas eliminar la frase "${phraseToDelete.text}"?`
             : ""
         }
-        confirmText="Eliminar"
-        cancelText="Cancelar"
       />
     </>
   );
