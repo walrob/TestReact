@@ -1,4 +1,10 @@
-import { useState, useMemo, useCallback, useEffect } from "react";
+import {
+  useState,
+  useMemo,
+  useCallback,
+  useEffect,
+  useDeferredValue,
+} from "react";
 import { removePhrase } from "./redux/phrasesSlice";
 import AddPhrase from "./components/AddPhrase";
 import SearchBox from "./components/SearchBox";
@@ -8,18 +14,22 @@ import type { RootState } from "./redux/store";
 import { useAppSelector, useAppDispatch } from "./redux/hooks";
 
 export default function App() {
-  // query can be null to indicate "no filter"
   const [query, setQuery] = useState<string | null>(null);
-
-  // Selección tipada del estado
   const phrases = useAppSelector((state: RootState) => state.phrases.items);
   const dispatch = useAppDispatch();
 
+  const deferredQuery = useDeferredValue(query);
+
+  const searchRegex = useMemo(() => {
+    const term = deferredQuery?.trim();
+    if (!term) return null;
+    return new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+  }, [deferredQuery]);
+
   const filtered = useMemo(() => {
-    const q = query?.trim().toLowerCase();
-    if (!q) return phrases;
-    return phrases.filter((p) => p.text.toLowerCase().includes(q));
-  }, [phrases, query]);
+    if (!searchRegex) return phrases;
+    return phrases.filter((p) => searchRegex.test(p.text));
+  }, [phrases, searchRegex]);
 
   const handleDelete = useCallback(
     (id: string) => {

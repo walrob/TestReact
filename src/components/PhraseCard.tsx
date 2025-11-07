@@ -22,7 +22,7 @@ const PhraseCard: FC<PhraseCardProps> = ({ phrase, onDelete }) => {
   // theme === "dark" ? "text-white" : "text-slate-800"
 
   return (
-    <div className="max-w-2xl px-8 py-4 bg-white rounded-lg shadow-md">
+    <div className="px-8 py-4 bg-white rounded-lg shadow-md h-full">
       <div className="flex items-center justify-between">
         <span className="text-sm font-light text-gray-600">
           {new Date(phrase.createdAt).toLocaleString("es-AR", {
@@ -38,7 +38,17 @@ const PhraseCard: FC<PhraseCardProps> = ({ phrase, onDelete }) => {
       </div>
 
       <div className="mt-2">
-        <p className="mt-2 text-gray-600">{phrase.text}</p>
+        <p
+          className="mt-2 text-gray-600 line-clamp-3 break-words"
+          style={{
+            display: "-webkit-box",
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+          }}
+          title={phrase.text}
+        >
+          {phrase.text}
+        </p>
       </div>
 
       <div className="flex items-center justify-between mt-4">

@@ -21,7 +21,13 @@ const CardGrid: FC<CardGridProps> = ({ phrases, onDelete }) => {
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <div
+        style={{
+          display: "grid",
+          gap: "1rem",
+          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+        }}
+      >
         {phrases.map((phrase) => (
           <BorderedPhraseCard
             key={phrase.id}
