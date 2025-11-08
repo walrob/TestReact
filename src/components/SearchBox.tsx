@@ -25,7 +25,9 @@ const SearchBox: FC<SearchBoxProps> = ({
 
   useEffect(() => {
     const trimmed = debouncedValue.trim();
-    onChange(trimmed.length >= minLength ? trimmed : null);
+    const newValue = trimmed.length >= minLength ? trimmed : null;
+    if (newValue === value) return;
+    onChange(newValue);
   }, [debouncedValue, minLength, onChange]);
 
   return (
