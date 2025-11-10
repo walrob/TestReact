@@ -24,7 +24,7 @@ const PhraseCard: FC<PhraseCardProps> = ({ phrase, onDelete }) => {
   return (
     <div className="px-8 py-4 bg-white rounded-lg shadow-md h-full">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-light text-gray-600">
+        <div className="text-sm font-light text-gray-600">
           {new Date(phrase.createdAt).toLocaleString("es-AR", {
             day: "2-digit",
             month: "2-digit",
@@ -34,12 +34,17 @@ const PhraseCard: FC<PhraseCardProps> = ({ phrase, onDelete }) => {
             hour12: false,
             timeZone: "America/Argentina/Buenos_Aires",
           })}
-        </span>
+        </div>
+        <Button
+          onClick={() => onDelete(phrase.id)}
+          variant="danger"
+          icon={<Trash className="w-3 h-3" />}
+        ></Button>
       </div>
 
       <div className="mt-2">
         <p
-          className="mt-2 text-gray-600 line-clamp-3 break-words"
+          className="mt-2 text-gray-600 line-clamp-5 break-words"
           style={{
             display: "-webkit-box",
             WebkitBoxOrient: "vertical",
@@ -49,16 +54,6 @@ const PhraseCard: FC<PhraseCardProps> = ({ phrase, onDelete }) => {
         >
           {phrase.text}
         </p>
-      </div>
-
-      <div className="flex items-center justify-between mt-4">
-        <Button
-          onClick={() => onDelete(phrase.id)}
-          variant="danger"
-          icon={<Trash className="w-3 h-3" />}
-        >
-          Eliminar
-        </Button>
       </div>
     </div>
   );
