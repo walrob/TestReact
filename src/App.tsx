@@ -12,6 +12,7 @@ import CardGrid from "./components/CardGrid";
 import { ThemeProvider } from "./context/ThemeContext";
 import type { RootState } from "./redux/store";
 import { useAppSelector, useAppDispatch } from "./redux/hooks";
+import { ErrorBoundary } from "react-error-boundary";
 
 export default function App() {
   const [query, setQuery] = useState<string | null>(null);
@@ -63,20 +64,33 @@ export default function App() {
             </section>
 
             {/* Cards Section */}
-            <section className="flex-1">
-              {filtered.length > 0 ? (
-                <CardGrid phrases={filtered} onDelete={handleDelete} />
-              ) : (
+            <ErrorBoundary
+              fallback={
                 <div className="flex flex-col items-center justify-center h-full text-slate-400">
-                  <p className="text-lg font-medium">
-                    No se encontraron frases
+                  <p className="text-lg font-medium text-red-600">
+                    Ocurrió un error al cargar.
                   </p>
                   <p className="text-sm mt-1">
-                    Agrega una nueva o cambia tu búsqueda.
+                    Por favor, recargá la página o intentá nuevamente.
                   </p>
                 </div>
-              )}
-            </section>
+              }
+            >
+              <section className="flex-1">
+                {filtered.length > 0 ? (
+                  <CardGrid phrases={filtered} onDelete={handleDelete} />
+                ) : (
+                  <div className="flex flex-col items-center justify-center h-full text-slate-400">
+                    <p className="text-lg font-medium">
+                      No se encontraron frases
+                    </p>
+                    <p className="text-sm mt-1">
+                      Agrega una nueva o cambia tu búsqueda.
+                    </p>
+                  </div>
+                )}
+              </section>
+            </ErrorBoundary>
           </div>
         </main>
 
