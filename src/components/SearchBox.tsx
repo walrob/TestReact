@@ -1,8 +1,9 @@
-import { useEffect, useState, type FC } from "react";
+import { useEffect, useRef, useState, type FC } from "react";
 import { useDebounce } from "use-debounce";
 import TextInput from "./ui/TextInput";
+import { BrushCleaning } from "lucide-react";
+import Button from "./ui/Button";
 
-// Tipado de props
 interface SearchBoxProps {
   value: string | null;
   onChange: (value: string | null) => void;
@@ -18,6 +19,7 @@ const SearchBox: FC<SearchBoxProps> = ({
 }) => {
   const [inputValue, setInputValue] = useState<string>(value ?? "");
   const [debouncedValue] = useDebounce(inputValue, debounceMs);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     setInputValue(value ?? "");
@@ -30,13 +32,26 @@ const SearchBox: FC<SearchBoxProps> = ({
     onChange(newValue);
   }, [debouncedValue, minLength, onChange]);
 
+  const cleanSearch = () => {
+    setInputValue("");
+    inputRef.current?.focus();
+  };
+
   return (
-    <TextInput
-      value={inputValue}
-      onChange={setInputValue}
-      placeholder="Buscar frases..."
-      ariaLabel="Buscar frases"
-    />
+    <div className="flex gap-2">
+      <TextInput
+        ref={inputRef}
+        value={inputValue}
+        onChange={setInputValue}
+        placeholder="Buscar frases..."
+        ariaLabel="Buscar frases"
+      />
+      <Button
+        variant="primary"
+        icon={<BrushCleaning className="w-5 h-5" />}
+        onClick={cleanSearch}
+      />
+    </div>
   );
 };
 

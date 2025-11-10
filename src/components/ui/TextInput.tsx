@@ -1,7 +1,8 @@
-import type { FC, ChangeEvent } from "react";
+import type { FC, ChangeEvent, Ref } from "react";
 
 export interface TextInputProps {
   // value may be null when the parent wants to clear the filter
+  ref?: Ref<HTMLInputElement> | undefined;
   value: string | null;
   onChange: (value: string) => void;
   placeholder?: string;
@@ -11,6 +12,7 @@ export interface TextInputProps {
 }
 
 const TextInput: FC<TextInputProps> = ({
+  ref,
   value,
   onChange,
   placeholder = "",
@@ -24,6 +26,7 @@ const TextInput: FC<TextInputProps> = ({
 
   return (
     <input
+      ref={ref}
       type={type}
       // coerce null -> empty string so React input doesn't complain
       value={value ?? ""}
